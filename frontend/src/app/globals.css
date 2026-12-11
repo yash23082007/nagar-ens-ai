@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: #F5F5F0;
+    --foreground: #1A1A18;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-text font-body antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold text-text;
+  }
+
+  ::selection {
+    @apply bg-accentLime/30 text-text;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-textMuted;
+  }
+}
+
+@layer components {
+  /* Card component */
+  .card {
+    @apply bg-surface rounded-xl border border-border shadow-elevation-1 transition-all duration-normal ease-out-expo;
+  }
+
+  .card-hover {
+    @apply hover:shadow-elevation-2 hover:border-accentLime/50;
+  }
+
+  .card-elevated {
+    @apply shadow-elevation-2;
+  }
+
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-body font-medium rounded-lg px-4 py-2.5 transition-all duration-fast ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-forestGreen text-white hover:bg-forestGreenHover focus-visible:ring-forestGreen;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface text-text border border-border hover:bg-background hover:border-textMuted focus-visible:ring-textMuted;
+  }
+
+  .btn-accent {
+    @apply btn bg-accentLime text-text hover:bg-accentLimeHover focus-visible:ring-accentLime;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-dangerHover focus-visible:ring-danger;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-textMuted hover:bg-background hover:text-text focus-visible:ring-textMuted;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-body-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-body-lg;
+  }
+
+  .btn-icon {
+    @apply p-2.5;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-text placeholder-textMuted transition-all duration-fast ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forestGreen focus-visible:border-transparent;
+  }
+
+  .input-error {
+    @apply border-danger focus-visible:ring-danger;
+  }
+
+  .label {
+    @apply block text-body-sm font-medium text-text mb-1.5;
+  }
+
+  /* Badge variants */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-forestGreenLight text-forestGreen;
+  }
+
+  .badge-accent {
+    @apply badge bg-accentLimeLight text-text;
+  }
+
+  .badge-danger {
+    @apply badge bg-dangerLight text-danger;
+  }
+
+  .badge-warning {
+    @apply badge bg-warningLight text-warning;
+  }
+
+  .badge-info {
+    @apply badge bg-infoLight text-info;
+  }
+
+  .badge-success {
+    @apply badge bg-accentLimeLight text-forestGreen;
+  }
+
+  .badge-neutral {
+    @apply badge bg-border text-textMuted;
+  }
+
+  /* Layout utilities */
+  .container-narrow {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-4xl;
+  }
+
+  .section-sm {
+    @apply py-2xl;
+  }
+
+  /* Typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Focus styles for accessibility */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forestGreen focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply absolute -top-10 left-4 z-tooltip bg-forestGreen text-white px-4 py-2 rounded-lg transition-all duration-fast;
+  }
+
+  .skip-link:focus {
+    @apply top-4;
+  }
+
+  /* Map container */
+  .map-container {
+    @apply w-full h-full rounded-xl border border-border overflow-hidden;
+  }
+
+  .map-container .leaflet-container {
+    @apply rounded-xl;
+  }
+
+  /* Table styles */
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-border;
+  }
+
+  .table {
+    @apply w-full text-left;
+  }
+
+  .table th {
+    @apply px-4 py-3 text-caption font-semibold text-textMuted uppercase tracking-wider bg-background border-b border-border;
+  }
+
+  .table td {
+    @apply px-4 py-3 text-body-sm border-b border-border/50;
+  }
+
+  .table tbody tr {
+    @apply hover:bg-background/50 transition-colors duration-fast;
+  }
+
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 bg-border rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-normal ease-out-expo;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-tooltip px-3 py-1.5 text-caption bg-text text-white rounded-lg shadow-elevation-3 opacity-0 invisible transition-all duration-fast;
+  }
+
+  .tooltip-visible {
+    @apply opacity-100 visible;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Leaflet customizations */
+  .leaflet-popup-content-wrapper {
+    @apply rounded-xl shadow-elevation-3 !important;
+  }
+
+  .leaflet-popup-content {
+    @apply p-3 text-body-sm !important;
+  }
+
+  .leaflet-popup-tip {
+    @apply !important;
+  }
+
+  .custom-marker {
+    @apply flex items-center justify-center;
+  }
+
+  /* Severity color classes */
+  .severity-critical { @apply bg-dangerLight text-danger border-danger/30; }
+  .severity-high { @apply bg-warningLight text-warning border-warning/30; }
+  .severity-medium { @apply bg-infoLight text-info border-info/30; }
+  .severity-low { @apply bg-accentLimeLight text-forestGreen border-accentLime/30; }
+
+  /* Category color classes */
+  .category-pothole { @apply bg-amber-100 text-amber-800; }
+  .category-streetlight { @apply bg-yellow-100 text-yellow-800; }
+  .category-garbage { @apply bg-green-100 text-green-800; }
+  .category-drainage { @apply bg-blue-100 text-blue-800; }
+  .category-road-damage { @apply bg-red-100 text-red-800; }
+  .category-sidewalk { @apply bg-purple-100 text-purple-800; }
+  .category-traffic-sign { @apply bg-indigo-100 text-indigo-800; }
+  .category-vegetation { @apply bg-emerald-100 text-emerald-800; }
+  .category-water-logging { @apply bg-cyan-100 text-cyan-800; }
+  .category-other { @apply bg-gray-100 text-gray-800; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-forestGreen to-accentLime;
+  }
+
+  .bg-gradient-brand {
+    @apply bg-gradient-to-br from-forestGreen/10 via-transparent to-accentLime/10;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/**/__pycache__/
+
+# Environment
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# Build outputs
+frontend/.next/
+frontend/out/
+frontend/build/
+/frontend/next-env.d.ts
+backend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# Uploads
+backend/uploads/
+/uploads/
+
+# Models
+backend/models/weights/*.pt
+/models/weights/*.pt
+
+# Database
+backend/*.db
+backend/*.sqlite3
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.temp
